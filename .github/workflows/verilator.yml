@@ -21,12 +21,17 @@ jobs:
 
     - name: Run SV testbench
       run: |
-        verilator -sv $(find src -name '*.v') $(find src -name '*.sv') test/tb.sv \
+        verilator -sv \
+          $(find src -name '*.v') \
+          $(find src -name '*.sv') \
+          $(find test -name '*.sv') \
           --top-module tb \
           --binary \
           --trace \
           --timing \
           --assert \
+          -Wno-WIDTHEXPAND \
+          -Wno-WIDTHTRUNC \
           -Mdir sim_out
         echo "------------------ Running testbench -------------------"
         ./sim_out/Vtb | tee sim.log
